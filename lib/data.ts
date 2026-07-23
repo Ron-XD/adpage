@@ -35,7 +35,7 @@ type JobTemplate = {
 
 const templates: JobTemplate[] = [
   {
-    title: "NECESITAMOS EMPLEADA DOMESTICA DE LUNES A VIERNES",
+    title: "EMPLEADA DOMESTICA DE LUNES A VIERNES",
     slugBase: "necesitamos-empleada-domestica-lunes-viernes",
     company: "Centro Servicios Alfa",
     city: "Lima",
@@ -45,7 +45,7 @@ const templates: JobTemplate[] = [
     summary: "Apoyo en limpieza del hogar, lavado y orden general de lunes a viernes.",
   },
   {
-    title: "Se Solicita encargado(a) de tienda",
+    title: "encargado(a) de tienda",
     slugBase: "se-solicita-encargada-tienda",
     company: "SuperMercados Uno",
     city: "Bogota",
@@ -55,7 +55,7 @@ const templates: JobTemplate[] = [
     summary: "Apertura y cierre de tienda, control de caja y atencion a clientes.",
   },
   {
-    title: "SE SOLICITA CAMARERA PART TIME O FULL TIME",
+    title: "CAMARERA PART TIME O FULL TIME",
     slugBase: "se-solicita-camarera-part-time-full-time",
     company: "Hotel Aurora",
     city: "Quito",
@@ -65,7 +65,7 @@ const templates: JobTemplate[] = [
     summary: "Atencion de mesas y apoyo en salon para turnos parciales o completos.",
   },
   {
-    title: "Solicitamos Personal de limpieza para Oficinas",
+    title: "Personal de limpieza para Oficinas",
     slugBase: "personal-limpieza-oficinas",
     company: "LimpiaPlus",
     city: "Santiago",
@@ -85,7 +85,7 @@ const templates: JobTemplate[] = [
     summary: "Apoyo en recepcion, limpieza de habitaciones y asistencia a huespedes.",
   },
   {
-    title: "Solicitamos personal para almacen",
+    title: "Personal para almacen",
     slugBase: "solicitamos-personal-para-almacen",
     company: "Logisur",
     city: "Buenos Aires",
@@ -534,6 +534,46 @@ const templates: JobTemplate[] = [
     salary: "COP 1.420.000",
     summary: "Atencion en piso, gestion de filas y resolucion de consultas de clientes.",
   },
+  {
+    title: "Ayudante de obra de construccion",
+    slugBase: "ayudante-obra-construccion",
+    company: "Centro Servicios Alfa",
+    city: "Lima",
+    category: "Logistica",
+    employmentType: "Tiempo completo",
+    salary: "S/ 1,400",
+    summary: "Apoyo en labores de construccion, movimiento de materiales y asistencia a maestros.",
+  },
+  {
+    title: "Anfitriona para eventos corporativos",
+    slugBase: "anfitriona-eventos-corporativos",
+    company: "Hotel Aurora",
+    city: "Quito",
+    category: "Hoteleria",
+    employmentType: "Tiempo completo",
+    salary: "USD 580",
+    summary: "Coordinacion y atencion de eventos, recepcion de asistentes y apoyo en servicios.",
+  },
+  {
+    title: "Vigilante para colegio turno noche",
+    slugBase: "vigilante-colegio-turno-noche",
+    company: "Centro Servicios Alfa",
+    city: "Santiago",
+    category: "Administracion",
+    employmentType: "Tiempo completo",
+    salary: "CLP 680.000",
+    summary: "Vigilancia nocturna, rondas de seguridad y control de acceso a instalaciones educativas.",
+  },
+  {
+    title: "Vigilante para entidad bancaria turno manana",
+    slugBase: "vigilante-entidad-bancaria-turno-manana",
+    company: "Centro Servicios Alfa",
+    city: "Buenos Aires",
+    category: "Administracion",
+    employmentType: "Tiempo completo",
+    salary: "ARS 820.000",
+    summary: "Vigilancia diurna, control de acceso y apoyo en seguridad perimetral de entidad bancaria.",
+  },
 ];
 
 const companyLogos: Record<string, string> = {
@@ -651,6 +691,10 @@ const sourceBySlugBase: Record<string, string> = {
   "asistente-habitaciones-apart-hotel": "https://www.linkedin.com/jobs/room-service-jobs",
   "picker-pedidos-turno-tarde": "https://www.computrabajo.com/trabajo-de-picker",
   "anfitrion-servicio-cliente-supermercado": "https://www.computrabajo.com/trabajo-de-atencion-al-cliente",
+  "ayudante-obra-construccion": "https://www.computrabajo.com/trabajo-de-ayudante-de-obra",
+  "anfitriona-eventos-corporativos": "https://www.linkedin.com/jobs/event-coordinator-jobs",
+  "vigilante-colegio-turno-noche": "https://www.computrabajo.com/trabajo-de-vigilante",
+  "vigilante-entidad-bancaria-turno-manana": "https://www.computrabajo.com/trabajo-de-vigilante-bancario",
 };
 
 function formatDateByOffset(index: number) {
@@ -886,8 +930,13 @@ function buildOperationalJobs(): Job[] {
     const imageNumber = ((idNumber - 1) % 30) + 1;
 
     const city = cities[index % cities.length] ?? template.city;
-    const location = makeLocation(city);
+    const location = ""; // ubicación eliminada según petición
     const slug = template.slugBase;
+    const effectiveTemplate: JobTemplate = {
+      ...template,
+      employmentType: "Medio tiempo",
+      salary: "",
+    };
 
     const source = sourceByCompany[template.company] ?? {
       name: "Fuente corporativa",
@@ -895,10 +944,10 @@ function buildOperationalJobs(): Job[] {
     };
 
     const sourceUrl = sourceBySlugBase[template.slugBase] ?? source.url;
-    const detailedDescription = buildLongJobArticle(template, template.company, location, source.name);
-    const titleEn = toEnglishTitle(template.title);
-    const summaryEn = buildEnglishSummary(template, template.company);
-    const detailedDescriptionEn = buildLongJobArticleEn(template, titleEn, template.company, location, source.name);
+    const detailedDescription = buildLongJobArticle(effectiveTemplate, effectiveTemplate.company, location, source.name);
+    const titleEn = toEnglishTitle(effectiveTemplate.title);
+    const summaryEn = buildEnglishSummary(effectiveTemplate, effectiveTemplate.company);
+    const detailedDescriptionEn = buildLongJobArticleEn(effectiveTemplate, titleEn, effectiveTemplate.company, location, source.name);
     const chunks = chunkByWords(detailedDescription, 85);
     const chunksEn = chunkByWords(detailedDescriptionEn, 85);
     const intro = chunks[0] ?? template.summary;
@@ -924,9 +973,9 @@ function buildOperationalJobs(): Job[] {
       city,
       category: template.category,
       categoryEn: categoryEnMap[template.category],
-      employmentType: template.employmentType,
-      employmentTypeEn: employmentTypeEnMap[template.employmentType],
-      salary: template.salary,
+      employmentType: "Medio tiempo",
+      employmentTypeEn: employmentTypeEnMap["Medio tiempo"],
+      salary: "",
       summary: template.summary,
       summaryEn,
       description: detailedDescription,

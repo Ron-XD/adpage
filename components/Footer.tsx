@@ -32,7 +32,7 @@ export function Footer({ lang }: FooterProps) {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/contact" className="hover:text-white">{t.contact}</Link></li>
             <li><a href="https://linkedin.com" className="hover:text-white">LinkedIn</a></li>
-            <li><a href="https://facebook.com" className="hover:text-white">Facebook</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61550796734006&locale=es_LA" className="hover:text-white">Facebook</a></li>
             <li><a href="https://x.com" className="hover:text-white">X / Twitter</a></li>
             <li><a href="https://www.instagram.com/jobpoint.24/" className="hover:text-white">Instagram</a></li>
           </ul>

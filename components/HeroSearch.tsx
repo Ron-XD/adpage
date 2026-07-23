@@ -65,8 +65,8 @@ export function HeroSearch({ lang }: HeroSearchProps) {
             />
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <select name="city" className="h-11 rounded-xl border border-slate-200 px-3 text-sm">
+          <div className="mt-4 flex flex-wrap items-center gap-3 sm:grid sm:grid-cols-2">
+            <select name="city" className="h-11 rounded-xl border border-slate-200 px-3 text-sm flex-1 min-w-0">
               <option value="">{t.city}</option>
               {cities.map((city) => (
                 <option key={city} value={city}>
@@ -75,7 +75,7 @@ export function HeroSearch({ lang }: HeroSearchProps) {
               ))}
             </select>
 
-            <select name="category" className="h-11 rounded-xl border border-slate-200 px-3 text-sm">
+            <select name="category" className="h-11 rounded-xl border border-slate-200 px-3 text-sm flex-1 min-w-0">
               <option value="">{t.category}</option>
               {categories.map((category) => (
                 <option key={category} value={category}>
@@ -84,7 +84,7 @@ export function HeroSearch({ lang }: HeroSearchProps) {
               ))}
             </select>
 
-            <select name="type" className="h-11 rounded-xl border border-slate-200 px-3 text-sm sm:col-span-2">
+            <select name="type" className="h-11 rounded-xl border border-slate-200 px-3 text-sm flex-1 min-w-0 sm:col-span-2">
               <option value="">{t.employmentType}</option>
               {types.map((type) => (
                 <option key={type} value={type}>

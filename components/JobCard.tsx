@@ -25,10 +25,12 @@ export function JobCard({ job, lang }: JobCardProps) {
       <p className="mt-3 text-sm text-slate-600">{job.summary}</p>
 
       <ul className="mt-4 space-y-2 text-sm text-slate-600">
-        <li className="flex items-center gap-2">
-          <MapPinIcon className="h-4 w-4 text-cyan-700" />
-          {job.location}
-        </li>
+        {job.location ? (
+          <li className="flex items-center gap-2">
+            <MapPinIcon className="h-4 w-4 text-cyan-700" />
+            {job.location}
+          </li>
+        ) : null}
         <li className="flex items-center gap-2">
           <BriefcaseIcon className="h-4 w-4 text-cyan-700" />
           {job.employmentType}

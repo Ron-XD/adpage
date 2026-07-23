@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
 import { i18n, normalizeLang } from "@/lib/i18n";
+import LoginForm from "@/components/LoginForm";
 
 export const metadata: Metadata = {
   title: "Iniciar sesion",
@@ -16,11 +17,7 @@ export default async function LoginPage() {
   return (
     <main className="mx-auto w-full max-w-md px-4 py-14 sm:px-6">
       <h1 className="text-3xl font-black tracking-tight text-slate-900">{t.loginTitle}</h1>
-      <form className="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <input type="email" placeholder={t.email} className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm" />
-        <input type="password" placeholder={t.password} className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm" />
-        <button className="h-11 w-full rounded-xl bg-slate-900 text-sm font-semibold text-white">{t.signIn}</button>
-      </form>
+      <LoginForm lang={lang} />
     </main>
   );
 }

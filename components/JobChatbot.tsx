@@ -95,13 +95,27 @@ export function JobChatbot({ lang }: JobChatbotProps) {
           <div className="max-h-80 space-y-3 overflow-y-auto bg-slate-50 p-3">
             {messages.map((message, index) => (
               <div key={`${message.role}-${index}`}>
-                <p
-                  className={`rounded-lg px-3 py-2 text-sm ${
-                    message.role === "user" ? "ml-8 bg-[#1a8fbc] text-white" : "mr-8 bg-white text-slate-700"
-                  }`}
-                >
-                  {message.text}
-                </p>
+                {index === 0 && message.role === "bot" ? (
+                  <div className="mr-8 rounded-lg bg-white px-3 py-2 text-sm text-slate-700">
+                    <div className="flex items-start gap-2">
+                      <span className="font-bold text-slate-900">Buscas</span>
+                      <span className="inline-flex flex-col items-start leading-tight">
+                        <span>{message.text}</span>
+                        <span className="mt-0.5 text-base leading-none" aria-hidden="true">
+                          👇
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <p
+                    className={`rounded-lg px-3 py-2 text-sm ${
+                      message.role === "user" ? "ml-8 bg-[#1a8fbc] text-white" : "mr-8 bg-white text-slate-700"
+                    }`}
+                  >
+                    {message.text}
+                  </p>
+                )}
 
                 {message.results?.length ? (
                   <ul className="mt-2 space-y-2">

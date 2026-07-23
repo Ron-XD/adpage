@@ -100,7 +100,7 @@ export const i18n = {
     chatbotSearching: "Buscando vacantes...",
     chatbotInput: "Ej: trabajo empleada",
     chatbotSend: "Enviar",
-    chatbotOpen: "Chat de empleos",
+    chatbotOpen: "Chat",
     lightMode: "Modo claro",
     darkMode: "Modo oscuro",
     legalInfo: "Informacion legal",

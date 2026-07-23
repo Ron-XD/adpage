@@ -5,6 +5,8 @@ import { Manrope, Orbitron, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JobChatbot } from "@/components/JobChatbot";
+import AuthStorageListener from "@/components/AuthStorageListener";
+import VisitedLinkTracker from "@/components/VisitedLinkTracker";
 import { normalizeLang } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -52,6 +54,8 @@ export default async function RootLayout({
           }}
         />
         <Header lang={lang} />
+        <AuthStorageListener />
+        <VisitedLinkTracker />
         {children}
         <JobChatbot lang={lang} />
         <Footer lang={lang} />

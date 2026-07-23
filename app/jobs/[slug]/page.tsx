@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BriefcaseIcon, MapPinIcon, SalaryIcon } from "@/components/icons";
+import { BackButton } from "@/components/BackButton";
 import { jobs } from "@/lib/data";
 import { i18n, normalizeLang } from "@/lib/i18n";
 import { getJobBySlug, getJobImageAlt, getJobImageSrc } from "@/lib/jobs";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `${job.title} ${lang === "en" ? "at" : "en"} ${job.company} | JobPoint`,
-    description: `${job.summary} ${lang === "en" ? "Location" : "Ubicacion"}: ${job.location}.`,
+    description: job.location ? `${job.summary} ${lang === "en" ? "Location" : "Ubicacion"}: ${job.location}.` : job.summary,
   };
 }
 
@@ -43,11 +44,20 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
     notFound();
   }
 
+  const relatedJobs = jobs
+    .filter((item) => item.slug !== job.slug && (item.category === job.category || item.city === job.city))
+    .sort((a, b) => {
+      const aScore = (a.category === job.category ? 2 : 0) + (a.city === job.city ? 1 : 0);
+      const bScore = (b.category === job.category ? 2 : 0) + (b.city === job.city ? 1 : 0);
+      return bScore - aScore;
+    })
+    .slice(0, 4)
+    .map((item) => getJobBySlug(item.slug, lang))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      <Link href="/jobs" className="text-sm font-semibold text-cyan-700 hover:text-cyan-800">
-        ← {t.backToJobs}
-      </Link>
+      <BackButton label={`← ${t.backToJobs}`} />
 
       <header className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <Image
@@ -62,7 +72,9 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
         <p className="mt-1 text-lg font-medium text-slate-600">{job.company}</p>
 
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
-          <span className="inline-flex items-center gap-2"><MapPinIcon className="h-4 w-4 text-cyan-700" />{job.location}</span>
+          {job.location ? (
+            <span className="inline-flex items-center gap-2"><MapPinIcon className="h-4 w-4 text-cyan-700" />{job.location}</span>
+          ) : null}
           <span className="inline-flex items-center gap-2"><BriefcaseIcon className="h-4 w-4 text-cyan-700" />{job.employmentType}</span>
           {job.salary ? <span className="inline-flex items-center gap-2"><SalaryIcon className="h-4 w-4 text-cyan-700" />{job.salary}</span> : null}
         </div>
@@ -196,6 +208,33 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
             {t.postComment}
           </button>
         </form>
+
+        {relatedJobs.length ? (
+          <div className="bg-white px-6 py-5">
+            <h3 className="text-lg font-bold text-slate-900">
+              {lang === "en" ? "Related jobs" : "Empleos relacionados"}
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              {lang === "en"
+                ? "Explore other openings similar to this one."
+                : "Explora otras vacantes similares a esta."}
+            </p>
+
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {relatedJobs.map((relatedJob) => (
+                <Link
+                  key={relatedJob.slug}
+                  href={`/jobs/${relatedJob.slug}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-[#1a8fbc] hover:bg-white"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-700">{relatedJob.category}</p>
+                  <h4 className="mt-1 text-sm font-bold text-slate-900">{relatedJob.title}</h4>
+                  <p className="mt-1 text-xs text-slate-600">{relatedJob.company}{relatedJob.location ? ` - ${relatedJob.location}` : ""}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
     </main>
   );

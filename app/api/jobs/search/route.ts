@@ -19,7 +19,6 @@ export async function GET(request: Request) {
     slug: job.slug,
     title: job.title,
     company: job.company,
-    location: job.location,
     summary: job.summary,
   }));
 
