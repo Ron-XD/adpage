@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cookies } from "next/headers";
 
 import { i18n, normalizeLang } from "@/lib/i18n";
@@ -19,6 +20,16 @@ export default async function AboutPage() {
       <p className="mt-4 max-w-3xl text-slate-700">
         {t.aboutLead}
       </p>
+
+      <Image
+        src="/jobs/personal-hoteles.webp"
+        alt={lang === "en" ? "Professional team at work" : "Equipo profesional en el trabajo"}
+        width={1200}
+        height={675}
+        priority
+        className="mt-6 w-full rounded-xl border border-slate-200 object-cover"
+        sizes="(max-width: 768px) 100vw, 1200px"
+      />
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
         <article className="rounded-xl border border-slate-200 bg-white p-5">

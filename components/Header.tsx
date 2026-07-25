@@ -43,6 +43,10 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
   const searchParams = useSearchParams();
   const [openMobileMenu, setOpenMobileMenu] = useState<MobileMenuSection | null>(null);
   const [openMenuRouteKey, setOpenMenuRouteKey] = useState("");
+  const mobileMenuTextColor = "text-[#1a8fbc]";
+  const mobileGrid2 = "grid grid-cols-2 [&>*:nth-child(odd)]:border-r [&>*:not(:nth-last-child(-n+2))]:border-b";
+  const mobileGrid3 = "grid grid-cols-3 [&>*:nth-child(3n+1)]:border-r [&>*:nth-child(3n+2)]:border-r";
+  const mobileGrid4 = "grid grid-cols-4 [&>*:nth-child(4n+1)]:border-r [&>*:nth-child(4n+2)]:border-r [&>*:nth-child(4n+3)]:border-r [&>*:not(:nth-last-child(-n+4))]:border-b";
 
   const routeKey = `${pathname}?${searchParams.toString()}`;
 
@@ -178,29 +182,29 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
             </div>
 
             <div className="group relative border-r border-slate-700 h-full flex items-center">
-            <Link
-              href="/legal/privacy"
-              className="block whitespace-nowrap px-5 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]"
-              aria-haspopup="true"
-            >
-              POLITICAS »
-            </Link>
+              <Link
+                href="/legal/privacy"
+                className="block whitespace-nowrap px-5 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]"
+                aria-haspopup="true"
+              >
+                POLITICAS »
+              </Link>
 
               <div className="invisible absolute left-0 top-full z-50 w-72 overflow-hidden border border-slate-800 bg-[#1f2024] opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100">
-              <Link href="/legal/privacy" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
-                POLITICAS DE PRIVACIDAD
-              </Link>
-              <Link href="/legal/notice" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
-                {t.legalNotice}
-              </Link>
-              <Link href="/legal/cookies" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
-                {t.cookiePolicy}
-              </Link>
-              <Link href="/legal/terms" className="block px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
-                {t.termsAndConditions}
-              </Link>
+                <Link href="/legal/privacy" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                  POLITICAS DE PRIVACIDAD
+                </Link>
+                <Link href="/legal/notice" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                  {t.legalNotice}
+                </Link>
+                <Link href="/legal/cookies" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                  {t.cookiePolicy}
+                </Link>
+                <Link href="/legal/terms" className="block px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                  {t.termsAndConditions}
+                </Link>
+              </div>
             </div>
-          </div>
 
             <div className="group relative border-r border-slate-700 h-full flex items-center">
               <Link
@@ -280,30 +284,30 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
         <div className="mx-auto w-full max-w-6xl px-2">
           <nav className="py-1">
             <div className="flex flex-wrap items-stretch gap-1">
-              <Link href="/" className="shrink-0 w-fit border border-slate-600 px-2 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap">
+              <Link href="/" className={`shrink-0 w-fit border border-slate-600 px-2 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap ${mobileMenuTextColor}`}>
                 {t.home}
               </Link>
               <div className="flex min-w-0 flex-1 overflow-hidden border border-slate-600">
-                <Link href="/about" className="min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap overflow-hidden">
+                <Link href="/about" className={`min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap overflow-hidden ${mobileMenuTextColor}`}>
                   ACERCA
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleMobileMenu("acerca")}
-                  className="shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none text-white"
+                  className={`shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none ${mobileMenuTextColor}`}
                   aria-label={lang === "en" ? "About" : "Acerca"}
                 >
                   {openMobileMenu === "acerca" && openMenuRouteKey === routeKey ? "−" : "+"}
                 </button>
               </div>
               <div className="flex min-w-0 flex-1 overflow-hidden border border-slate-600">
-                <Link href="/legal/privacy" className="min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap overflow-hidden">
+                <Link href="/legal/privacy" className={`min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap overflow-hidden ${mobileMenuTextColor}`}>
                   POLITICAS
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleMobileMenu("privacy")}
-                  className="shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none text-white"
+                  className={`shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none ${mobileMenuTextColor}`}
                   aria-label={t.privacyPolicies}
                 >
                   {privacyOpenMobile ? "−" : "+"}
@@ -311,13 +315,13 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
               </div>
 
               <div className="flex min-w-0 flex-1 overflow-hidden border border-slate-600">
-                <Link href="/consejos" className="min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap overflow-hidden">
+                <Link href="/consejos" className={`min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap overflow-hidden ${mobileMenuTextColor}`}>
                   {lang === "en" ? "Tips" : "Consejos"}
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleMobileMenu("tips")}
-                  className="shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none text-white"
+                  className={`shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none ${mobileMenuTextColor}`}
                   aria-label={lang === "en" ? "Tips" : "Consejos"}
                 >
                   {tipsOpenMobile ? "−" : "+"}
@@ -325,28 +329,84 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
               </div>
 
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="min-w-0 flex-1 basis-0 border border-slate-600 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap overflow-hidden">
+                <Link key={link.href} href={link.href} className={`min-w-0 flex-1 basis-0 border border-slate-600 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap overflow-hidden ${mobileMenuTextColor}`}>
                   {lang === "en" ? link.en : link.es}
                 </Link>
               ))}
 
               <div className="flex min-w-0 flex-1 overflow-hidden border border-slate-600">
-                <Link href="/jobs" className="min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none text-white whitespace-nowrap overflow-hidden">
+                <Link href="/jobs" className={`min-w-0 flex-1 basis-0 px-1.5 py-2 text-center text-[10px] font-bold uppercase leading-none whitespace-nowrap overflow-hidden ${mobileMenuTextColor}`}>
                   {lang === "en" ? "Jobs" : "Empleos"}
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleMobileMenu("jobs")}
-                  className="shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none text-white"
+                  className={`shrink-0 border-l border-slate-600 px-1.5 py-2 text-[10px] font-bold uppercase leading-none ${mobileMenuTextColor}`}
                   aria-label={lang === "en" ? "Jobs" : "Empleos"}
                 >
                   {jobsOpenMobile ? "−" : "+"}
                 </button>
               </div>
 
+              {privacyOpenMobile ? (
+                <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid2}`}>
+                  <Link href="/legal/privacy" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    POLITICAS DE PRIVACIDAD
+                  </Link>
+                  <Link href="/legal/notice" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    {t.legalNotice}
+                  </Link>
+                  <Link href="/legal/cookies" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    {t.cookiePolicy}
+                  </Link>
+                  <Link href="/legal/terms" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    {t.termsAndConditions}
+                  </Link>
+                </div>
+              ) : null}
+
+              {tipsOpenMobile ? (
+                <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid3}`}>
+                  {tipsLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}
+                    >
+                      {lang === "en" ? link.en : link.es}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {jobsOpenMobile ? (
+                <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid4}`}>
+                  {jobsMenuLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}
+                    >
+                      {lang === "en" ? link.en : link.es}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {openMobileMenu === "acerca" ? (
+                <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid2}`}>
+                  <Link href="/about" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    {t.about}
+                  </Link>
+                  <Link href="/contact" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                    {t.contact}
+                  </Link>
+                </div>
+              ) : null}
+
               <div className="basis-full h-0.5" />
 
-              <form action="/" className="basis-full mb-1 flex border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800 rounded overflow-hidden gap-1">
+              <form action="/" className="basis-full mb-1 flex rounded overflow-hidden gap-1 border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800">
                 <input
                   name="query"
                   placeholder={t.searchPlaceholder}
@@ -361,62 +421,6 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
                   <ThemeToggle lang={lang} />
                 </div>
               </form>
-
-              {privacyOpenMobile ? (
-                <div className="basis-full overflow-hidden border border-slate-600 bg-[#2a2b31]">
-                  <Link href="/legal/privacy" className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white">
-                    POLITICAS DE PRIVACIDAD
-                  </Link>
-                  <Link href="/legal/notice" className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white">
-                    {t.legalNotice}
-                  </Link>
-                  <Link href="/legal/cookies" className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white">
-                    {t.cookiePolicy}
-                  </Link>
-                  <Link href="/legal/terms" className="block px-3 py-2 text-xs font-bold uppercase text-white">
-                    {t.termsAndConditions}
-                  </Link>
-                </div>
-              ) : null}
-
-              {tipsOpenMobile ? (
-                <div className="basis-full overflow-hidden border border-slate-600 bg-[#2a2b31]">
-                  {tipsLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white last:border-b-0"
-                    >
-                      {lang === "en" ? link.en : link.es}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-
-              {jobsOpenMobile ? (
-                <div className="basis-full overflow-hidden border border-slate-600 bg-[#2a2b31]">
-                  {jobsMenuLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white last:border-b-0"
-                    >
-                      {lang === "en" ? link.en : link.es}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-
-              {openMobileMenu === "acerca" ? (
-                <div className="basis-full overflow-hidden border border-slate-600 bg-[#2a2b31]">
-                  <Link href="/about" className="block border-b border-slate-600 px-3 py-2 text-xs font-bold uppercase text-white">
-                    {t.about}
-                  </Link>
-                  <Link href="/contact" className="block px-3 py-2 text-xs font-bold uppercase text-white">
-                    {t.contact}
-                  </Link>
-                </div>
-              ) : null}
             </div>
           </nav>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cookies } from "next/headers";
 
 import { i18n, normalizeLang } from "@/lib/i18n";
@@ -23,6 +24,16 @@ export default async function ContactPage() {
           ? "Take a moment at JobPoint and let us help you move your career forward. Whether you are a professional looking for your next challenge or a company searching for high-impact talent, our team is ready to support you."
           : "Haz una parada en JobPoint y conversemos sobre tu siguiente meta profesional. Ya seas un talento en busqueda de su proximo reto o una empresa que necesita incorporar perfiles clave, nuestro equipo esta listo para ayudarte."}
       </p>
+
+      <Image
+        src="/jobs/auxiliar-recepcion-edificio-corporativo.webp"
+        alt={lang === "en" ? "A receptionist smiling while assisting a visitor" : "Una recepcionista sonriendo mientras atiende a un visitante"}
+        width={1200}
+        height={900}
+        priority
+        className="mt-6 w-full rounded-xl border border-slate-200 object-cover"
+        sizes="(max-width: 768px) 100vw, 1200px"
+      />
 
       <p className="mt-3 text-sm leading-7 text-slate-700">
         {lang === "en"

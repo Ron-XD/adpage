@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cookies } from "next/headers";
 
 import { normalizeLang } from "@/lib/i18n";
@@ -16,6 +17,16 @@ export default async function ConsejoEmpleoPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-black text-slate-900">{isEnglish ? "Employment tip" : "Consejo de empleo"}</h1>
+
+      <Image
+        src="/jobs/auxiliar-recepcion-edificio-corporativo.webp"
+        alt={isEnglish ? "A young professional at a desk in an office setting" : "Un joven profesional en un escritorio dentro de una oficina"}
+        width={1200}
+        height={900}
+        priority
+        className="mt-6 w-full rounded-xl border border-slate-200 object-cover"
+        sizes="(max-width: 768px) 100vw, 1200px"
+      />
 
       <article className="mt-4 space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700">
         <p>
