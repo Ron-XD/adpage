@@ -70,7 +70,7 @@ export function Pagination({ basePath, currentPage, totalPages, query, lang }: P
   }
 
   return (
-    <nav aria-label={lang === "en" ? "Job pagination" : "Paginacion de empleos"} className="mt-8 flex flex-wrap items-center justify-center gap-1">
+    <nav aria-label={lang === "en" ? "Job pagination" : "Paginacion de empleos"} className="mt-8 flex flex-nowrap items-center justify-center gap-1">
       {
         (() => {
           const prevHref = pageHref(basePath, prevPage, query);
@@ -80,8 +80,8 @@ export function Pagination({ basePath, currentPage, totalPages, query, lang }: P
               href={prevHref}
               onClick={() => markVisited(prevHref)}
               aria-label={lang === "en" ? "Previous page" : "Pagina anterior"}
-              className={`grid h-10 w-10 place-content-center border text-lg font-bold text-white transition hover:bg-[#2a2b31] ${
-                isVisited ? "border-[#2a9d8f] bg-[#1f2024] text-[#2a9d8f]" : "border-slate-700 bg-[#1f2024]"
+              className={`grid h-8 w-7 place-content-center border border-slate-700 bg-[#1f2024] text-lg font-bold transition hover:text-[#2a9d8f] sm:h-10 sm:w-10 ${
+                isVisited ? "text-[#2a9d8f]" : "text-white"
               }`}
             >
               «
@@ -98,7 +98,7 @@ export function Pagination({ basePath, currentPage, totalPages, query, lang }: P
             key={page}
             href={hrefStr}
             onClick={() => markVisited(hrefStr)}
-            className={`grid h-10 w-10 place-content-center border text-sm font-bold transition ${
+            className={`grid h-8 w-7 place-content-center border text-sm font-bold transition sm:h-10 sm:w-10 ${
               page === currentPage
                 ? "border-[#1a8fbc] bg-[#1a8fbc] text-white"
                 : `${isVisited ? "border-slate-700 bg-[#1f2024] text-[#2a9d8f]" : "border-slate-700 bg-[#1f2024] text-white hover:bg-[#2a2b31]"}`
@@ -112,15 +112,12 @@ export function Pagination({ basePath, currentPage, totalPages, query, lang }: P
       {
         (() => {
           const nextHref = pageHref(basePath, nextPage, query);
-          const isVisited = lastVisited === nextHref;
           return (
             <Link
               href={nextHref}
               onClick={() => markVisited(nextHref)}
               aria-label={lang === "en" ? "Next page" : "Pagina siguiente"}
-              className={`grid h-10 w-10 place-content-center border text-lg font-bold text-white transition hover:bg-[#2a2b31] ${
-                isVisited ? "border-[#2a9d8f] bg-[#1f2024] text-[#2a9d8f]" : "border-slate-700 bg-[#1f2024]"
-              }`}
+              className="grid h-8 w-7 place-content-center border border-slate-700 bg-[#1f2024] text-lg font-bold text-[#2a9d8f] transition hover:text-[#1a8fbc] sm:h-10 sm:w-10"
             >
               »
             </Link>
