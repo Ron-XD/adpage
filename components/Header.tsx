@@ -34,6 +34,10 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
   const [openMobileMenu, setOpenMobileMenu] = useState<MobileMenuSection | null>(null);
   const [openMenuRouteKey, setOpenMenuRouteKey] = useState("");
   const mobileMenuTextColor = "text-[#1a8fbc]";
+  const dropdownItemClass =
+    "block border-b border-slate-700 bg-[#126b8a] px-4 py-3 text-sm font-bold uppercase text-white transition last:border-b-0 hover:bg-[#fcaf45] hover:text-[#1f2024] focus-visible:bg-[#fcaf45] focus-visible:text-[#1f2024]";
+  const mobileDropdownItemClass =
+    "block border-slate-600 bg-[#126b8a] px-3 py-2 text-xs font-bold uppercase text-white transition hover:bg-[#fcaf45] hover:text-[#1f2024] focus-visible:bg-[#fcaf45] focus-visible:text-[#1f2024]";
   const mobileGrid2 = "grid grid-cols-2 [&>*:nth-child(odd)]:border-r [&>*:not(:nth-last-child(-n+2))]:border-b";
   const mobileGrid3 = "grid grid-cols-3 [&>*:nth-child(3n+1)]:border-r [&>*:nth-child(3n+2)]:border-r";
   const mobileGrid4 = "grid grid-cols-4 [&>*:nth-child(4n+1)]:border-r [&>*:nth-child(4n+2)]:border-r [&>*:nth-child(4n+3)]:border-r [&>*:not(:nth-last-child(-n+4))]:border-b";
@@ -162,10 +166,10 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
               </button>
 
               <div className="invisible absolute left-0 top-full z-50 w-48 overflow-hidden border border-slate-800 bg-[#1f2024] opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100">
-                <Link href="/about" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/about" className={dropdownItemClass}>
                   {t.about}
                 </Link>
-                <Link href="/contact" className="block px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/contact" className={dropdownItemClass}>
                   {t.contact}
                 </Link>
               </div>
@@ -181,16 +185,16 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
               </Link>
 
               <div className="invisible absolute left-0 top-full z-50 w-72 overflow-hidden border border-slate-800 bg-[#1f2024] opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100">
-                <Link href="/legal/privacy" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/legal/privacy" className={dropdownItemClass}>
                   POLITICAS DE PRIVACIDAD
                 </Link>
-                <Link href="/legal/notice" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/legal/notice" className={dropdownItemClass}>
                   {t.legalNotice}
                 </Link>
-                <Link href="/legal/cookies" className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/legal/cookies" className={dropdownItemClass}>
                   {t.cookiePolicy}
                 </Link>
-                <Link href="/legal/terms" className="block px-4 py-3 text-sm font-bold uppercase text-white transition hover:bg-[#2a2b31]">
+                <Link href="/legal/terms" className={dropdownItemClass}>
                   {t.termsAndConditions}
                 </Link>
               </div>
@@ -210,7 +214,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition last:border-b-0 hover:bg-[#2a2b31]"
+                    className={dropdownItemClass}
                   >
                     {lang === "en" ? link.en : link.es}
                   </Link>
@@ -232,7 +236,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block border-b border-slate-700 px-4 py-3 text-sm font-bold uppercase text-white transition last:border-b-0 hover:bg-[#2a2b31]"
+                    className={dropdownItemClass}
                   >
                     {lang === "en" ? link.en : link.es}
                   </Link>
@@ -340,16 +344,16 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
 
               {privacyOpenMobile ? (
                 <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid2}`}>
-                  <Link href="/legal/privacy" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/legal/privacy" className={mobileDropdownItemClass}>
                     POLITICAS DE PRIVACIDAD
                   </Link>
-                  <Link href="/legal/notice" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/legal/notice" className={mobileDropdownItemClass}>
                     {t.legalNotice}
                   </Link>
-                  <Link href="/legal/cookies" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/legal/cookies" className={mobileDropdownItemClass}>
                     {t.cookiePolicy}
                   </Link>
-                  <Link href="/legal/terms" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/legal/terms" className={mobileDropdownItemClass}>
                     {t.termsAndConditions}
                   </Link>
                 </div>
@@ -361,7 +365,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}
+                      className={mobileDropdownItemClass}
                     >
                       {lang === "en" ? link.en : link.es}
                     </Link>
@@ -375,7 +379,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}
+                      className={mobileDropdownItemClass}
                     >
                       {lang === "en" ? link.en : link.es}
                     </Link>
@@ -385,10 +389,10 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
 
               {openMobileMenu === "acerca" ? (
                 <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid2}`}>
-                  <Link href="/about" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/about" className={mobileDropdownItemClass}>
                     {t.about}
                   </Link>
-                  <Link href="/contact" className={`block border-slate-600 px-3 py-2 text-xs font-bold uppercase ${mobileMenuTextColor}`}>
+                  <Link href="/contact" className={mobileDropdownItemClass}>
                     {t.contact}
                   </Link>
                 </div>

@@ -47,7 +47,7 @@ export function JobCard({ job, lang }: JobCardProps) {
 
       <Link
         href={`/jobs/${job.slug}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition group-hover:text-cyan-700"
+        className="inline-flex items-center gap-2 rounded-md bg-[#f77737] px-4 py-2 text-sm font-bold text-[#1f2024] shadow-sm transition hover:bg-[#fcaf45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a8fbc]"
       >
         {t.viewOffer}
         <ArrowRightIcon className="h-4 w-4" />
