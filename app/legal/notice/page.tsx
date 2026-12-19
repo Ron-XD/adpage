@@ -22,7 +22,7 @@ export default async function NoticePage() {
             ? "Legal framework governing access, navigation, and use of jobpoint.informaciondeempleo.com, including ownership, liability, and applicable jurisdiction."
             : "Marco legal que regula el acceso, navegacion y uso de jobpoint.informaciondeempleo.com, incluyendo titularidad, responsabilidad y jurisdiccion aplicable."
         }
-        lastUpdated="10/03/2026"
+        lastUpdated="18/12/2026"
         lang={lang}
       />
 

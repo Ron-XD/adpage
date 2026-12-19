@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { i18n, type Lang } from "@/lib/i18n";
+import { jobSubcategoryLinks } from "@/lib/job-subcategories";
 
 type ChatResult = {
   slug: string;
@@ -28,6 +29,7 @@ export function JobChatbot({ lang }: JobChatbotProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "bot",
@@ -35,19 +37,42 @@ export function JobChatbot({ lang }: JobChatbotProps) {
     },
   ]);
 
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, loading]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = query.trim();
-    if (!text) {
+    if (!text || loading) {
+      return;
+    }
+
+    setQuery("");
+    await searchJobs(text);
+  }
+
+  async function searchJobs(text: string, subcategory?: string) {
+    if (loading) {
       return;
     }
 
     setMessages((prev) => [...prev, { role: "user", text }]);
-    setQuery("");
     setLoading(true);
 
     try {
-      const response = await fetch(`/api/jobs/search?q=${encodeURIComponent(text)}&lang=${lang}`);
+      const params = new URLSearchParams({ lang });
+      if (subcategory) {
+        params.set("subcategory", subcategory);
+      } else {
+        params.set("q", text);
+      }
+
+      const response = await fetch(`/api/jobs/search?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error(`Job search failed with status ${response.status}`);
+      }
+
       const payload = (await response.json()) as { results: ChatResult[]; total: number };
 
       if (payload.results.length) {
@@ -92,20 +117,26 @@ export function JobChatbot({ lang }: JobChatbotProps) {
             </button>
           </div>
 
-          <div className="max-h-80 space-y-3 overflow-y-auto bg-slate-50 p-3">
+          <div className="max-h-[70vh] space-y-3 overflow-y-auto bg-slate-50 p-3">
             {messages.map((message, index) => (
               <div key={`${message.role}-${index}`}>
                 {index === 0 && message.role === "bot" ? (
                   <div className="mr-8 rounded-lg bg-white px-3 py-2 text-sm text-slate-700">
-                    <div className="flex items-start gap-2">
-                      <span className="font-bold text-slate-900">Buscas</span>
-                      <span className="inline-flex flex-col items-start leading-tight">
-                        <span>{message.text}</span>
-                        <span className="mt-0.5 text-base leading-none" aria-hidden="true">
-                          👇
-                        </span>
-                      </span>
-                    </div>
+                    <p className="font-bold text-slate-900">{message.text}</p>
+                    <ul className="mt-2 grid grid-cols-2 gap-2">
+                      {jobSubcategoryLinks.map((link) => (
+                        <li key={link.href}>
+                          <button
+                            type="button"
+                            onClick={() => void searchJobs(lang === "en" ? link.en : link.es, link.subcategory)}
+                            disabled={loading}
+                            className="block w-full rounded-md bg-[#1a8fbc] px-2 py-2 text-center text-xs font-bold text-white transition hover:bg-[#11779d] disabled:cursor-wait disabled:opacity-60"
+                          >
+                            {lang === "en" ? link.en : link.es}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ) : (
                   <p
@@ -121,13 +152,18 @@ export function JobChatbot({ lang }: JobChatbotProps) {
                   <ul className="mt-2 space-y-2">
                     {message.results.map((result) => (
                       <li key={result.slug} className="rounded-lg border border-slate-200 bg-white p-2">
-                        <Link href={`/jobs/${result.slug}`} className="text-sm font-bold text-[#0d6fa0] hover:underline">
-                          {result.title}
-                        </Link>
+                        <p className="text-sm font-bold text-slate-900">{result.title}</p>
                         <p className="mt-1 text-xs text-slate-500">
-                          {result.company} - {result.location}
+                          {result.location ? `${result.company} - ${result.location}` : result.company}
                         </p>
                         <p className="mt-1 line-clamp-2 text-xs text-slate-600">{result.summary}</p>
+                        <Link
+                          href={`/jobs/${result.slug}`}
+                          aria-label={`${t.chatbotGoToJob}: ${result.title}`}
+                          className="mt-2 inline-flex rounded-md bg-[#1a8fbc] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#11779d]"
+                        >
+                          {t.chatbotGoToJob}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -136,6 +172,7 @@ export function JobChatbot({ lang }: JobChatbotProps) {
             ))}
 
             {loading ? <p className="text-xs text-slate-500">{t.chatbotSearching}</p> : null}
+            <div ref={messagesEndRef} />
           </div>
 
           <form onSubmit={handleSubmit} className="flex gap-2 border-t border-slate-200 p-3">

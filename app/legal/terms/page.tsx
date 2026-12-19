@@ -22,7 +22,7 @@ export default async function TermsPage() {
             ? "Platform usage rules for candidates, companies, and visitors, including publication standards and liability limits."
             : "Reglas de uso de la plataforma para candidatos, empresas y visitantes, incluyendo limites de responsabilidad y condiciones de publicacion."
         }
-        lastUpdated="10/03/2026"
+        lastUpdated="18/12/2026"
         lang={lang}
       />
 

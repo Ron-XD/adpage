@@ -83,7 +83,7 @@ export function Footer({ lang }: FooterProps) {
               </a>
             </li>
             <li>
-              <a href="https://www.tiktok.com" aria-label="TikTok" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0f0f10] text-[#25f4ee] shadow-sm transition hover:scale-105 sm:h-12 sm:w-12 sm:rounded-xl">
+              <a href="https://www.tiktok.com/@jobpoint360" aria-label="TikTok" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0f0f10] text-[#25f4ee] shadow-sm transition hover:scale-105 sm:h-12 sm:w-12 sm:rounded-xl">
                 <TikTokIcon />
               </a>
             </li>

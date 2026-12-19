@@ -22,7 +22,7 @@ export default async function PrivacyPage() {
             ? "How we collect, use, retain, and protect personal data when you use jobpoint.informaciondeempleo.com."
             : "Como recopilamos, usamos, conservamos y protegemos datos personales en jobpoint.informaciondeempleo.com."
         }
-        lastUpdated="10/03/2026"
+        lastUpdated="18/12/2026"
         lang={lang}
       />
 

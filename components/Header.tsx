@@ -8,6 +8,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { i18n, type Lang } from "@/lib/i18n";
+import { jobSubcategoryLinks } from "@/lib/job-subcategories";
 
 const LOGO_VERSION = "20260319";
 
@@ -17,17 +18,6 @@ const tipsLinks = [
   { href: "/consejos/empleo", es: "Empleo", en: "Jobs" },
   { href: "/consejos/entrevista", es: "Entrevista", en: "Interview" },
   { href: "/consejos/cv", es: "CV", en: "Resume" },
-];
-
-const jobsMenuLinks = [
-  { href: "/jobs?subcategory=limpieza", es: "Limpieza", en: "Cleaning" },
-  { href: "/jobs?subcategory=cocina", es: "Cocina", en: "Kitchen" },
-  { href: "/jobs?subcategory=montacarga", es: "Montacarga", en: "Forklift" },
-  { href: "/jobs?subcategory=camarera", es: "Camarera", en: "Waitress" },
-  { href: "/jobs?subcategory=almacen", es: "Almacen", en: "Warehouse" },
-  { href: "/jobs?subcategory=anfitriona", es: "Anfitriona", en: "Host" },
-  { href: "/jobs?subcategory=portero", es: "Portero", en: "Doorman" },
-  { href: "/jobs?subcategory=hotel", es: "Hotel", en: "Hotel" },
 ];
 
 interface HeaderProps {
@@ -115,7 +105,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
             </a>
 
             <a
-              href="https://www.tiktok.com"
+              href="https://www.tiktok.com/@jobpoint360"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok"
@@ -238,7 +228,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
               </Link>
 
               <div className="invisible absolute left-0 top-full z-50 w-56 overflow-hidden border border-slate-800 bg-[#1f2024] opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100">
-                {jobsMenuLinks.map((link) => (
+                {jobSubcategoryLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -381,7 +371,7 @@ export function Header({ lang, searchQuery = "" }: HeaderProps) {
 
               {jobsOpenMobile ? (
                 <div className={`basis-full overflow-hidden border border-slate-600 bg-[#2a2b31] ${mobileGrid4}`}>
-                  {jobsMenuLinks.map((link) => (
+                  {jobSubcategoryLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}

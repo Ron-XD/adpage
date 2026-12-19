@@ -545,7 +545,7 @@ const templates: JobTemplate[] = [
     summary: "Apoyo en labores de construccion, movimiento de materiales y asistencia a maestros.",
   },
   {
-    title: "Anfitriona para eventos corporativos",
+    title: "Anfitrion para eventos corporativos",
     slugBase: "anfitriona-eventos-corporativos",
     company: "Hotel Aurora",
     city: "Quito",
@@ -697,10 +697,8 @@ const sourceBySlugBase: Record<string, string> = {
   "vigilante-entidad-bancaria-turno-manana": "https://www.computrabajo.com/trabajo-de-vigilante-bancario",
 };
 
-function formatDateByOffset(index: number) {
-  const day = 9 - (index % 25);
-  const safeDay = day <= 0 ? 1 : day;
-  return `2026-03-${String(safeDay).padStart(2, "0")}`;
+function formatCurrentDate() {
+  return "2026-12-18";
 }
 
 function makeLocation(city: string) {
@@ -996,9 +994,9 @@ function buildOperationalJobs(): Job[] {
       benefitsEn: benefitsEnByCategory[template.category],
       sourceName: source.name,
       sourceUrl,
-      updatedAt: formatDateByOffset(index),
+      updatedAt: formatCurrentDate(),
       featured: idNumber <= 18,
-      publishedAt: formatDateByOffset(index),
+      publishedAt: formatCurrentDate(),
     };
   });
 }

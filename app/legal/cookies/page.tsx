@@ -22,7 +22,7 @@ export default async function CookiesPage() {
             ? "Information about first-party and third-party cookies, consent management, and available opt-out options."
             : "Informacion sobre cookies propias y de terceros, gestion del consentimiento y opciones de desactivacion disponibles para el usuario."
         }
-        lastUpdated="10/03/2026"
+        lastUpdated="18/12/2026"
         lang={lang}
       />
 
